@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Android &amp; Kotlin · PathPilot</title>
+  <style>
+    :root { --ink:#172033; --muted:#697386; --line:#e9edf4; --paper:#f7f8fb; --white:#fff; --purple:#6d5dfc; --purple-dark:#5544e8; --purple-soft:#eeecff; --teal:#16a39a; --teal-soft:#e1f7f4; --amber:#ef9d3c; --amber-soft:#fff1df; --green:#2eae72; --shadow:0 18px 45px rgba(37,45,78,.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    .main { max-width:1180px; margin:auto; padding:30px 42px 60px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:28px; }
+    .back, .link { color:var(--purple); font-size:13px; text-decoration:none; font-weight:800; }
+    .eyebrow { color:var(--purple); font-weight:800; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.1; letter-spacing:-.05em; margin:6px 0 8px; }
+    h2 { font-size:21px; letter-spacing:-.03em; margin-bottom:5px; }
+    h3 { font-size:16px; margin-bottom:4px; }
+    .subtitle { color:var(--muted); margin-bottom:0; }
+    .panel { background:var(--white); border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); }
+    .hero { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr); gap:18px; margin-bottom:25px; }
+    .hero-copy { padding:27px; background:linear-gradient(120deg,#fff 0%,#f3f1ff 100%); }
+    .hero-copy p { color:var(--muted); max-width:650px; }
+    .tag { display:inline-block; padding:5px 10px; border-radius:20px; color:var(--purple); background:var(--purple-soft); font-size:12px; font-weight:800; }
+    .score-card { padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+    .score-row { display:flex; justify-content:space-between; align-items:start; }
+    .score { color:var(--purple); font-size:38px; font-weight:850; letter-spacing:-.06em; }
+    .score-label, small { color:var(--muted); }
+    .progress-track { height:8px; background:#edf0f5; border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; border-radius:inherit; background:var(--purple); }
+    .score-card small { display:block; margin-top:8px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-bottom:14px; }
+    .section-head p { color:var(--muted); margin-bottom:0; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:28px; }
+    .module { padding:21px; position:relative; overflow:hidden; }
+    .module::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:var(--purple); }
+    .module.teal::before { background:var(--teal); }
+    .module.amber::before { background:var(--amber); }
+    .module-head { display:flex; justify-content:space-between; gap:12px; }
+    .module-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:var(--purple-soft); color:var(--purple); font-weight:900; }
+    .teal .module-icon { background:var(--teal-soft); color:var(--teal); }
+    .amber .module-icon { background:var(--amber-soft); color:var(--amber); }
+    .module p { color:var(--muted); font-size:13px; }
+    .module ul { list-style:none; padding:0; margin:15px 0 0; display:grid; gap:9px; }
+    .module li { display:flex; gap:9px; align-items:start; font-size:13px; color:#4f5b70; }
+    .module li::before { content:"□"; color:var(--purple); font-weight:900; }
+    .teal li::before { color:var(--teal); }
+    .amber li::before { color:var(--amber); }
+    .detail-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:18px; align-items:start; }
+    .roadmap { padding:22px; }
+    .phase { display:grid; grid-template-columns:78px 1fr; gap:14px; padding:17px 0; border-top:1px solid var(--line); }
+    .phase:first-of-type { border-top:0; }
+    .phase-number { color:var(--purple); font-size:12px; font-weight:900; text-transform:uppercase; padding-top:2px; }
+    .phase h3 { margin-bottom:5px; }
+    .phase p { color:var(--muted); font-size:13px; margin-bottom:8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { background:#f3f5f8; color:#59657a; border-radius:7px; padding:4px 8px; font-size:11px; font-weight:700; }
+    .side { display:grid; gap:18px; }
+    .practice, .ai-box { padding:21px; }
+    .practice-item { padding:12px 0; border-top:1px solid var(--line); }
+    .practice-item strong { font-size:13px; display:block; }
+    .practice-item p { color:var(--muted); font-size:12px; margin:3px 0 0; }
+    .ai-box { background:#22263e; color:#fff; }
+    .ai-box p { color:#c3c8dc; font-size:13px; margin:8px 0 0; }
+    .ai-box .prompt { margin-top:14px; padding:12px; border:1px solid rgba(255,255,255,.13); border-radius:10px; color:#e6e8f4; font-size:12px; }
+    .track-title-link { text-decoration:none; }
+    .track-title-link:hover { color:var(--purple-dark); }
+    @media (max-width:760px) { .main { padding:22px 16px 40px; } .hero,.grid,.detail-grid { grid-template-columns:1fr; } .phase { grid-template-columns:1fr; gap:3px; } }
+  </style>
+</head>
+<body>
+  <main class="main">
+    <header class="topbar"><div><a class="back" href="mobile-foundations.html">← Back to Mobile foundations</a><div class="eyebrow" style="margin-top:20px">Mobile foundations · Native path</div><h1>Android &amp; Kotlin</h1><p class="subtitle">A focused path for building modern, testable, production-quality Android applications.</p></div><a class="back" href="index.html">Main roadmap →</a></header>
+
+    <section class="hero">
+      <div class="panel hero-copy"><span class="tag">Native Android stack</span><h2>Learn the platform by shipping features.</h2><p>Move from Kotlin fundamentals to Compose UI, architecture, data, testing, performance, and release. Every phase produces a small piece of a portfolio app and an explanation you can use in an interview.</p></div>
+      <div class="panel score-card"><div class="score-row"><div><h3>Track progress</h3><span class="score-label">8 of 18 lessons complete</span></div><span class="score">44%</span></div><div><div class="progress-track"><div class="progress-fill" style="width:44%"></div></div><small>Next up: ViewModel and state</small></div></div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>Core modules</h2><p>Build knowledge in the same order you will use it in a real app.</p></div></div>
+      <div class="grid">
+        <article class="panel module"><div class="module-head"><div><h3>Kotlin essentials</h3><p>Write concise, safe, idiomatic Kotlin.</p></div><div class="module-icon">K</div></div><ul><li>Null safety, data classes, sealed classes</li><li>Collections, lambdas, and extension functions</li><li>Generics, delegation, and Java interoperability</li><li>Readable code, naming, and refactoring</li></ul></article>
+        <article class="panel module teal"><div class="module-head"><div><h3>Coroutines &amp; Flow</h3><p>Handle asynchronous work without losing control of state.</p></div><div class="module-icon">↯</div></div><ul><li>Suspending functions and dispatchers</li><li>Structured concurrency and cancellation</li><li>StateFlow, SharedFlow, and cold streams</li><li>Retries, timeouts, and error propagation</li></ul></article>
+        <article class="panel module"><div class="module-head"><div><h3>Jetpack Compose UI</h3><p>Build responsive screens with predictable state.</p></div><div class="module-icon">▦</div></div><ul><li>Composable functions and recomposition</li><li>State hoisting and unidirectional data flow</li><li>Layouts, theming, animations, and accessibility</li><li>Loading, empty, error, and success states</li></ul></article>
+        <article class="panel module amber"><div class="module-head"><div><h3>Android architecture</h3><p>Connect the UI to a maintainable production structure.</p></div><div class="module-icon">◈</div></div><ul><li>ViewModel, repositories, and use cases</li><li>Room, Retrofit, serialization, and Hilt/Dagger</li><li>Navigation, deep links, and authentication</li><li>Feature modules and API/implementation separation</li></ul></article>
+      </div>
+    </section>
+
+    <section class="panel practice" style="margin-bottom:18px"><div class="section-head"><div><h2>Shared foundations</h2><p>Study these on the shared track so the same ideas transfer to Flutter and other mobile stacks.</p></div><a class="back" href="mobile-foundations.html">Open shared track →</a></div><div class="chips"><span class="chip">Offline-first sync</span><span class="chip">API contracts</span><span class="chip">Testing strategy</span><span class="chip">Performance</span><span class="chip">Accessibility</span><span class="chip">Privacy</span><span class="chip">Observability</span><span class="chip">Mobile system design</span></div></section>
+
+    <div class="detail-grid">
+      <section class="panel roadmap"><div class="section-head"><div><h2>Learning sequence</h2><p>Finish each phase with an implementation and an interview explanation.</p></div></div>
+        <div class="phase"><div class="phase-number">Phase 01</div><div><h3>Kotlin and project setup</h3><p>Create a clean app shell and practice the language features you will use every day, including maintaining Java interoperability.</p><div class="chips"><span class="chip">Kotlin</span><span class="chip">Java interop</span><span class="chip">Gradle</span><span class="chip">Git</span></div></div></div>
+        <div class="phase"><div class="phase-number">Phase 02</div><div><h3>Compose and state</h3><p>Build a feature with state hoisting, navigation, responsive layouts, and accessible UI.</p><div class="chips"><span class="chip">Compose</span><span class="chip">ViewModel</span><span class="chip">Navigation</span><span class="chip">Material 3</span></div></div></div>
+        <div class="phase"><div class="phase-number">Phase 03</div><div><h3>Networking and persistence</h3><p>Add a repository layer, remote API, local cache, loading states, and offline behavior.</p><div class="chips"><span class="chip">Retrofit</span><span class="chip">Room</span><span class="chip">Flow</span><span class="chip">Offline-first</span></div></div></div>
+        <div class="phase"><div class="phase-number">Phase 04</div><div><h3>Testing, performance, and release</h3><p>Prove the app works, measure the important paths, and prepare it for a production release.</p><div class="chips"><span class="chip">Unit tests</span><span class="chip">Compose UI tests</span><span class="chip">Baseline Profiles</span><span class="chip">ANRs</span><span class="chip">CI/CD</span></div></div></div>
+      </section>
+      <div class="side">
+        <section class="panel practice"><div class="section-head"><div><h2>Android practice lab</h2><p>Use one project to connect the modules.</p></div></div><div class="practice-item"><strong>01 · Offline task list</strong><p>Compose UI, Room, repository pattern, and sync states.</p></div><div class="practice-item"><strong>02 · News feed</strong><p>Paging, image loading, caching, and scroll performance.</p></div><div class="practice-item"><strong>03 · Interview feature</strong><p>Build a small feature in 90 minutes and explain every trade-off.</p></div></section>
+        <section class="panel ai-box"><h2>AI-assisted Android workflow</h2><p>Use AI to speed up exploration while keeping engineering ownership.</p><div class="prompt">1. Ask AI for a plan<br>2. Check APIs against official docs<br>3. Implement one small slice<br>4. Generate and inspect tests<br>5. Explain what you kept and rejected</div><p>Interview-ready question: “Which part of this code did AI generate, and how did you verify it?”</p></section>
+      </div>
+    </div>
+    <section class="panel roadmap" style="margin-top:18px"><div class="section-head"><div><h2>High-probability interview prompts</h2><p>Practice answering these with examples from your own project.</p></div><a class="back" href="staff-ai-engineering.html">Staff &amp; AI track →</a></div><div class="chips"><span class="chip">Explain your Android architecture</span><span class="chip">Modularize a large app</span><span class="chip">Design offline-first sync</span><span class="chip">Explain coroutine cancellation</span><span class="chip">Debug a memory leak or ANR</span><span class="chip">Design Compose state</span><span class="chip">Plan a Java/XML/RxJava migration</span><span class="chip">Explain AI-generated code verification</span></div></section>
+  </main>
+</body>
+</html>

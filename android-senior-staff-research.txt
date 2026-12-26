@@ -1,0 +1,336 @@
+ANDROID SENIOR / STAFF DEVELOPER ROLE RESEARCH
+================================================
+
+Purpose
+-------
+This is a simplified research summary of recurring requirements found in
+current Senior, Staff, Principal, and Lead Android job postings.
+
+The list is a practical synthesis, not a statistically complete survey of the
+entire job market.
+
+
+MOST COMMON TECHNICAL REQUIREMENTS
+---------------------------------
+
+1. Kotlin expertise
+
+- Idiomatic Kotlin
+- Null safety
+- Collections and generics
+- Extension functions
+- Sealed classes
+- Error handling
+- Java interoperability
+- Coroutines and Flow
+
+
+2. Modern Android development
+
+- Android SDK
+- Jetpack libraries
+- Jetpack Compose
+- Android lifecycle
+- ViewModel
+- Navigation
+- Room
+- WorkManager
+- DataStore
+- Runtime permissions
+- Background processing
+- Push notifications
+- Deep links
+
+Senior roles often require both Jetpack Compose and legacy XML/View knowledge,
+because many production applications are still being migrated.
+
+
+3. Architecture and modularization
+
+- MVVM, MVI, or unidirectional data flow
+- Clean Architecture
+- Separation of UI, domain, and data layers
+- Dependency injection with Hilt or Dagger
+- Multi-module architecture
+- API/implementation module separation
+- Gradle convention plugins
+- Build performance
+- Design systems and shared libraries
+- Large-scale migrations and refactoring
+
+For Staff and Principal roles, the expectation is to define, evolve, and defend
+architecture across teams, not only to know a pattern such as MVVM.
+
+
+4. Testing and engineering quality
+
+- Unit testing
+- Integration testing
+- UI testing
+- Espresso
+- Robolectric
+- JUnit
+- Mockito or equivalent tools
+- Compose UI testing
+- Screenshot testing
+- Test strategy and coverage
+- Code review standards
+- Regression prevention
+
+At Staff level, the engineer is expected to establish quality standards and
+improve the testing culture.
+
+
+5. Performance and reliability
+
+- Memory management
+- Rendering and recomposition
+- Startup time
+- Battery usage
+- Network efficiency
+- Crash-free rate
+- ANRs
+- Build times
+- Baseline Profiles
+- Profiling and debugging
+- Stability monitoring
+- Performance regression prevention
+
+Staff roles often own measurable reliability and performance outcomes.
+
+
+6. Backend and networking
+
+- REST APIs
+- JSON serialization
+- Authentication
+- API contracts
+- Error handling
+- Retries and timeouts
+- Caching
+- Offline-first behavior
+- Synchronization and conflict handling
+- GraphQL or gRPC where relevant
+- Observability and analytics
+
+Senior engineers are often expected to participate in API and data-model
+decisions rather than only consume endpoints.
+
+
+7. CI/CD and release ownership
+
+- Git
+- CI/CD pipelines
+- Automated checks
+- Gradle build configuration
+- Fastlane or equivalent tooling
+- Google Play Console
+- App signing and release tracks
+- Feature flags
+- Rollbacks
+- Monitoring after release
+
+Senior engineers should understand the full feature lifecycle. Staff engineers
+may improve the release system for multiple teams.
+
+
+8. Security, privacy, and accessibility
+
+- Secure storage
+- Encryption
+- TLS
+- Authentication and authorization
+- Privacy-aware data handling
+- Permission design
+- Accessibility
+- TalkBack
+- Semantic UI
+- Inclusive design
+- Regulatory compliance where relevant
+
+These should be treated as part of feature design, not as a final checklist.
+
+
+9. Product and cross-functional collaboration
+
+- Product managers
+- Designers
+- Backend engineers
+- QA
+- DevOps
+- Data and analytics teams
+- Other mobile teams
+
+Expected behaviors:
+
+- Clarify ambiguous requirements
+- Participate in product discovery
+- Define API contracts
+- Estimate work
+- Explain trade-offs
+- Make technical risks visible
+- Deliver end-to-end features
+
+
+STAFF AND PRINCIPAL-SPECIFIC REQUIREMENTS
+-----------------------------------------
+
+Technical leadership
+
+- Define multi-quarter technical strategy
+- Set platform standards
+- Lead architecture reviews
+- Drive modernization
+- Establish module boundaries
+- Lead migrations
+- Reduce technical debt
+- Make build-versus-buy decisions
+- Evaluate new Android technologies
+- Create reusable libraries and internal tooling
+
+
+Scope and ambiguity
+
+- Own ambiguous, cross-team initiatives
+- Work across several products or applications
+- Balance short-term delivery with long-term architecture
+- Make decisions without complete information
+- Align product, design, backend, and mobile stakeholders
+- Measure the impact of technical work
+
+
+Mentorship and influence
+
+- Mentor junior, senior, and staff engineers
+- Raise code-review quality
+- Coach engineers through design decisions
+- Write technical proposals
+- Facilitate architecture discussions
+- Influence engineers without direct authority
+- Improve team productivity and engineering culture
+
+
+AI-ASSISTED DEVELOPMENT REQUIREMENTS
+------------------------------------
+
+AI-assisted development is appearing more often in Staff and Principal roles.
+
+Common expectations:
+
+- Use AI coding tools productively
+- Review and verify AI-generated code
+- Use AI for code exploration and planning
+- Improve developer productivity through automation
+- Build internal AI-powered developer tools
+- Recognize unsafe or incorrect AI output
+- Establish responsible AI usage practices
+- Help other engineers adopt AI workflows
+
+Recommended AI-assisted Android workflow:
+
+1. Use AI to understand an unfamiliar Android codebase.
+2. Ask AI for multiple architecture options.
+3. Verify generated code against official Android documentation.
+4. Generate tests, then inspect their quality.
+5. Use AI for debugging without blindly accepting the diagnosis.
+6. Review security, privacy, lifecycle, and performance risks.
+7. Explain what AI generated and what you changed.
+8. Create team guidelines for safe AI-assisted development.
+
+
+PRIORITY CHECKLIST FOR SENIOR ANDROID
+-------------------------------------
+
+- Kotlin
+- Coroutines and Flow
+- Android lifecycle
+- Jetpack Compose
+- ViewModel and state management
+- MVVM, MVI, or Clean Architecture
+- Networking and REST APIs
+- Room and local persistence
+- Dependency injection
+- Unit, integration, and UI testing
+- Debugging and performance
+- Git and CI/CD
+- Feature delivery from design through release
+- Cross-functional communication
+
+
+PRIORITY CHECKLIST FOR STAFF ANDROID
+------------------------------------
+
+Everything expected of Senior Android, plus:
+
+- Multi-module architecture
+- Gradle and build optimization
+- Platform and technical strategy
+- Large-scale migrations
+- Shared libraries and developer tooling
+- App observability and reliability ownership
+- Mobile system design
+- Technical writing and design documents
+- Cross-team influence
+- Mentorship
+- Technical roadmap planning
+- AI-assisted development leadership
+- Security, privacy, and accessibility standards
+- Product and business trade-off judgment
+
+
+LIKELY INTERVIEW TOPICS
+-----------------------
+
+- Explain your Android architecture.
+- Design an offline-first mobile feature.
+- Explain coroutine cancellation and lifecycle safety.
+- Design state management for a Compose screen.
+- Debug a memory leak, ANR, or recomposition problem.
+- Design networking, caching, retry, and synchronization behavior.
+- Explain how you would modularize a large application.
+- Describe a migration from Java/XML/RxJava to Kotlin/Compose/Flow.
+- Design a testing strategy for a production feature.
+- Explain how you improved performance or reliability.
+- Describe a difficult technical decision and its trade-offs.
+- Explain how you influenced engineers across teams.
+- Explain how you use AI while maintaining code quality and security.
+
+
+RECOMMENDED ROADMAP STRUCTURE
+-----------------------------
+
+1. Kotlin and asynchronous programming
+2. Modern Android and Jetpack Compose
+3. Architecture, modularization, and dependency injection
+4. Networking, persistence, and offline-first design
+5. Testing, performance, and reliability
+6. Release engineering and observability
+7. Android system design
+8. Technical leadership and mentorship
+9. AI-assisted Android engineering
+
+
+SOURCE NOTES
+-----------
+
+Research included current postings and role descriptions from organizations
+including Google, Expedia, FOX, Abbott, Peloton, Truecaller, Arlo, Pearson,
+and other Senior, Staff, Principal, and Lead Android positions.
+
+Example sources:
+
+- Google Staff Software Engineer, Mobile Android
+  https://www.google.com/about/careers/applications/jobs/results/142459566552949446-staff-software-engineer-mobile-android
+- FOX Staff Android Engineer
+  https://fox.wd1.myworkdayjobs.com/Domestic/job/Staff-Android-Engineer_R50033145
+- Expedia Principal Android Engineer
+  https://careers.expediagroup.com/job/principal-android-engineer-search-and-recommendations-experience/london-london-city-of/R-101945/
+- Peloton Senior Android Engineer
+  https://www.themuse.com/jobs/peloton/senior-android-engineer
+- Truecaller Staff Android Engineer
+  https://simplify.jobs/p/7ab3e1be-7427-4315-bc3f-6c6e88b4c44e/Staff-Android-Engineer
+- Arlo Principal Android Engineer
+  https://cas360.qu.edu/jobs/arlo-technologies-inc-principal-android-engineer/
+- Abbott Staff Mobile Engineer, Android
+  https://abbott.wd5.myworkdayjobs.com/abbottcareers2/job/United-States---California---Alameda/Staff-Mobile-Engineer---Android_31162819
+

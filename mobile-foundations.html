@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile Foundations · PathPilot</title>
+  <style>
+    :root { --ink:#172033; --muted:#697386; --line:#e9edf4; --paper:#f7f8fb; --white:#fff; --purple:#6d5dfc; --purple-soft:#eeecff; --teal:#16a39a; --teal-soft:#e1f7f4; --amber:#ef9d3c; --amber-soft:#fff1df; --green:#2eae72; --shadow:0 18px 45px rgba(37,45,78,.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    .main { max-width:1180px; margin:auto; padding:30px 42px 60px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:28px; }
+    .back { color:var(--purple); font-size:13px; text-decoration:none; font-weight:800; }
+    .eyebrow { color:var(--purple); font-weight:800; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.1; letter-spacing:-.05em; margin:6px 0 8px; }
+    h2 { font-size:21px; letter-spacing:-.03em; margin-bottom:5px; }
+    h3 { font-size:16px; margin-bottom:4px; }
+    .subtitle { color:var(--muted); margin-bottom:0; }
+    .panel { background:var(--white); border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); }
+    .hero { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr); gap:18px; margin-bottom:25px; }
+    .hero-copy { padding:27px; background:linear-gradient(120deg,#fff 0%,#f3f1ff 100%); }
+    .hero-copy p { color:var(--muted); max-width:650px; }
+    .tag { display:inline-block; padding:5px 10px; border-radius:20px; color:var(--purple); background:var(--purple-soft); font-size:12px; font-weight:800; }
+    .score-card { padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+    .score-row { display:flex; justify-content:space-between; align-items:start; }
+    .score { color:var(--purple); font-size:38px; font-weight:850; letter-spacing:-.06em; }
+    .score-label, small { color:var(--muted); }
+    .progress-track { height:8px; background:#edf0f5; border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; border-radius:inherit; background:var(--purple); }
+    .score-card small { display:block; margin-top:8px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-bottom:14px; }
+    .section-head p { color:var(--muted); margin-bottom:0; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:28px; }
+    .track { padding:21px; position:relative; overflow:hidden; }
+    .track::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:var(--purple); }
+    .track.flutter::before { background:var(--teal); }
+    .track.shared::before { background:var(--amber); }
+    .track-head { display:flex; justify-content:space-between; gap:12px; }
+    .track-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:var(--purple-soft); color:var(--purple); font-weight:900; }
+    .flutter .track-icon { background:var(--teal-soft); color:var(--teal); }
+    .shared .track-icon { background:var(--amber-soft); color:var(--amber); }
+    .track p { color:var(--muted); font-size:13px; }
+    .track ul { list-style:none; padding:0; margin:15px 0 0; display:grid; gap:9px; }
+    .track li { display:flex; gap:9px; align-items:start; font-size:13px; color:#4f5b70; }
+    .track li::before { content:"□"; color:var(--purple); font-weight:900; }
+    .flutter li::before { color:var(--teal); }
+    .shared li::before { color:var(--amber); }
+    .detail-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:18px; align-items:start; }
+    .roadmap { padding:22px; }
+    .phase { display:grid; grid-template-columns:75px 1fr; gap:14px; padding:17px 0; border-top:1px solid var(--line); }
+    .phase:first-of-type { border-top:0; }
+    .phase-number { color:var(--purple); font-size:12px; font-weight:900; text-transform:uppercase; padding-top:2px; }
+    .phase h3 { margin-bottom:5px; }
+    .phase p { color:var(--muted); font-size:13px; margin-bottom:8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { background:#f3f5f8; color:#59657a; border-radius:7px; padding:4px 8px; font-size:11px; font-weight:700; }
+    .side { display:grid; gap:18px; }
+    .practice, .ai-box { padding:21px; }
+    .practice-item { padding:12px 0; border-top:1px solid var(--line); }
+    .practice-item strong { font-size:13px; display:block; }
+    .practice-item p { color:var(--muted); font-size:12px; margin:3px 0 0; }
+    .ai-box { background:#22263e; color:#fff; }
+    .ai-box p { color:#c3c8dc; font-size:13px; margin:8px 0 0; }
+    .ai-box .prompt { margin-top:14px; padding:12px; border:1px solid rgba(255,255,255,.13); border-radius:10px; color:#e6e8f4; font-size:12px; }
+    @media (max-width:760px) { .main { padding:22px 16px 40px; } .hero,.grid,.detail-grid { grid-template-columns:1fr; } .phase { grid-template-columns:1fr; gap:3px; } }
+  </style>
+</head>
+<body>
+  <main class="main">
+    <header class="topbar"><div><a class="back" href="index.html">← Back to roadmap</a><div class="eyebrow" style="margin-top:20px">Skill track 01</div><h1>Mobile foundations</h1><p class="subtitle">Learn the platform, tools, and engineering habits behind production-quality mobile apps.</p></div><a class="back" href="index.html#today">View today’s plan →</a></header>
+
+    <section class="hero">
+      <div class="panel hero-copy"><span class="tag">Android + Flutter</span><h2>One foundation, two mobile paths.</h2><p>Build shared mobile engineering judgment, then apply it through Android/Kotlin and Flutter/Dart. You can specialize later without losing the concepts that transfer across platforms.</p></div>
+      <div class="panel score-card"><div class="score-row"><div><h3>Track progress</h3><span class="score-label">12 of 21 lessons complete</span></div><span class="score">58%</span></div><div><div class="progress-track"><div class="progress-fill" style="width:58%"></div></div><small>Next up: state and navigation</small></div></div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>Choose your practice paths</h2><p>Follow both paths for breadth, or make one your primary interview stack.</p></div></div>
+      <div class="grid">
+        <article class="panel track"><div class="track-head"><div><h3>Android &amp; Kotlin</h3><p>Native Android development for building robust, scalable applications.</p></div><div class="track-icon">A</div></div><ul><li>Kotlin syntax, null safety, and collections</li><li>Coroutines, Flow, and structured concurrency</li><li>Jetpack Compose and responsive UI</li><li>Lifecycle, ViewModel, and navigation</li><li>Room, Retrofit, WorkManager, and DI</li></ul></article>
+        <article class="panel track flutter"><div class="track-head"><div><h3>Flutter &amp; Dart</h3><p>Cross-platform development with a shared codebase and native-quality UX.</p></div><div class="track-icon">F</div></div><ul><li>Dart language, futures, and streams</li><li>Widget tree, layout, and theming</li><li>State management and navigation</li><li>Platform channels and native integration</li><li>Testing, flavors, and release builds</li></ul></article>
+        <article class="panel track shared" style="grid-column:1 / -1"><div class="track-head"><div><h3>Shared mobile engineering</h3><p>Concepts that matter in every mobile interview, regardless of framework.</p></div><div class="track-icon">↔</div></div><ul><li>Networking, authentication, caching, and offline-first synchronization</li><li>Accessibility, localization, responsive layouts, and device constraints</li><li>Testing strategy: unit, integration, UI, and end-to-end tests</li><li>Performance, memory, battery, observability, privacy, and security</li></ul></article>
+      </div>
+    </section>
+
+    <div class="detail-grid">
+      <section class="panel roadmap"><div class="section-head"><div><h2>Learning sequence</h2><p>Each phase ends with something you can demonstrate in an interview.</p></div></div>
+        <div class="phase"><div class="phase-number">Phase 01</div><div><h3>Language and tooling</h3><p>Get comfortable writing idiomatic code and navigating a real project.</p><div class="chips"><span class="chip">Kotlin / Dart</span><span class="chip">Git</span><span class="chip">Debugging</span><span class="chip">IDE workflow</span></div></div></div>
+        <div class="phase"><div class="phase-number">Phase 02</div><div><h3>UI, state, and navigation</h3><p>Build screens that handle loading, success, empty, and error states cleanly.</p><div class="chips"><span class="chip">Compose</span><span class="chip">Flutter widgets</span><span class="chip">State hoisting</span><span class="chip">Deep links</span></div></div></div>
+        <div class="phase"><div class="phase-number">Phase 03</div><div><h3>Data and architecture</h3><p>Connect the UI to a maintainable data layer that works when the network does not.</p><div class="chips"><span class="chip">Repositories</span><span class="chip">Room / SQLite</span><span class="chip">REST APIs</span><span class="chip">Caching</span></div></div></div>
+        <div class="phase"><div class="phase-number">Phase 04</div><div><h3>Quality and release</h3><p>Make the app reliable, measurable, accessible, and ready to ship.</p><div class="chips"><span class="chip">Testing</span><span class="chip">Profiling</span><span class="chip">CI/CD</span><span class="chip">Accessibility</span></div></div></div>
+      </section>
+      <div class="side">
+        <section class="panel practice"><div class="section-head"><div><h2>Practice projects</h2><p>Build evidence, not just notes.</p></div></div><div class="practice-item"><strong>01 · Offline task list</strong><p>Local storage, sync states, retry behavior, and tests.</p></div><div class="practice-item"><strong>02 · News feed</strong><p>Pagination, caching, image loading, and performance.</p></div><div class="practice-item"><strong>03 · Feature clone</strong><p>Recreate one familiar feature and defend the architecture.</p></div></section>
+        <section class="panel ai-box"><h2>AI-assisted habit</h2><p>Use AI at every phase, but keep ownership of the reasoning.</p><div class="prompt">Generate → inspect → test → improve → explain</div><p>For each task, save the prompt, the result you accepted, the result you rejected, and the tests that gave you confidence.</p></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
